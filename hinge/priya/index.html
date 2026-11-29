@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priya ke liye 🌹</title>
+<meta name="description" content="Aaj ke din ke baare mein, sirf Priya ke liye.">
+<meta name="theme-color" content="#ffe1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#fff6f4; --bg2:#ffd6de; --ink:#4a1a26; --soft:#8a5160; --rose:#e0435f; --rose-d:#b8243f;
+    --gold:#d9a441; --line:#f6c6d0; --card:#ffffffe8; --plum:#5e1f36; --shadow:0 18px 50px -18px #b8243f66;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:Nunito,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1100px 700px at 15% -10%,#fff2ee 0,transparent 60%),
+               radial-gradient(900px 700px at 110% 110%,#ffbccb 0,transparent 55%),
+               linear-gradient(165deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;min-height:100%;overflow-x:hidden;
+  }
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  #petals i{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;
+            background:linear-gradient(135deg,#ff8aa0,#c8203f);opacity:.45;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+
+  main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:28px 16px 64px}
+  .screen{display:none;width:100%;max-width:460px;text-align:center}
+  .screen.active{display:block;animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:32px 22px 26px;position:relative}
+  .tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);
+        background:#ffc0cccc;border-radius:3px;box-shadow:0 2px 6px #0001}
+
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  h1{font-size:clamp(30px,9vw,42px)}
+  h2{font-size:clamp(23px,6.4vw,30px)}
+  .script{font-family:Caveat,cursive;font-weight:700;color:var(--rose-d);font-size:clamp(27px,7.4vw,36px);line-height:1.1}
+  .kicker{font-family:Caveat,cursive;font-size:24px;color:var(--soft);margin-bottom:6px}
+  p{font-size:17px;line-height:1.6;color:var(--soft)}
+  .big{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.55;color:var(--ink)}
+  .big em{color:var(--rose-d);font-style:italic}
+  .stack>*+*{margin-top:14px}
+  .emoji{font-size:44px;margin-bottom:8px;display:block}
+  .hint{font-size:14px;margin-top:10px}
+  .left{text-align:left}
+
+  .line{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+  .line.in{opacity:1;transform:none}
+
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .btn{padding:14px 26px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+  .btn:active{transform:scale(.96)}
+  .btn-yes{background:linear-gradient(135deg,#ff6f8c,var(--rose-d));color:#fff;box-shadow:0 10px 24px -8px var(--rose-d)}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  /* rose */
+  .rose{display:block;margin:4px auto 14px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .name{font-family:Caveat,cursive;font-weight:700;font-size:clamp(56px,17vw,80px);color:var(--rose-d);line-height:1;margin-bottom:6px}
+
+  /* timeline */
+  .tl{position:relative;text-align:left;padding-left:34px;margin-top:10px}
+  .tl:before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+  .stop{position:relative;padding:9px 0}
+  .stop .dot{position:absolute;left:-34px;top:8px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:15px}
+  .stop b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;color:var(--ink)}
+  .stop small{display:block;font-size:14px;color:var(--soft);margin-top:1px}
+  .total{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);text-align:center;font-family:Caveat,cursive;font-size:28px;color:var(--rose-d)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .chips.col{flex-direction:column;align-items:stretch}
+  .chip{padding:10px 15px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;transition:all .2s}
+  .chips.col .chip{border-radius:18px;padding:13px 16px;font-size:16px;text-align:left}
+  .chip.on{background:var(--rose);border-color:var(--rose);color:#fff;transform:scale(1.03)}
+
+  .rate{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .rate button{font-size:36px;background:none;filter:grayscale(1);opacity:.3;transition:all .25s cubic-bezier(.2,.9,.3,1.5);padding:2px}
+  .rate button.on{filter:none;opacity:1;transform:scale(1.12) rotate(-6deg)}
+  .rate-say{font-family:Caveat,cursive;font-size:23px;color:var(--rose-d);min-height:30px;margin-top:8px}
+  .rblock{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 12px 10px;margin-top:16px}
+  .rblock h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px}
+  .say{font-family:Caveat,cursive;font-size:23px;color:var(--rose-d);min-height:30px;margin-top:12px}
+
+  .field{text-align:left;margin-top:20px}
+  .field>label{display:block;font-family:Caveat,cursive;font-size:25px;color:var(--ink);margin-bottom:6px}
+  input[type=date],input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff8f9;
+        border:2px solid var(--line);border-radius:16px;padding:12px 14px;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus{border-color:var(--rose)}
+  textarea{resize:vertical;min-height:92px}
+  .field .chips{justify-content:flex-start;margin-top:10px}
+  .sub-q{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line)}
+  .reveal{display:none;margin-top:20px;text-align:left}
+  .reveal.show{display:block;animation:pop .5s ease}
+
+  .mine{font-size:70px;display:block;animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:20;
+         background:var(--plum);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;
+         box-shadow:0 10px 30px -10px #000a;transition:all .35s cubic-bezier(.2,.9,.3,1.3);max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:10;background:#ffffff80}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9aae,var(--rose-d));transition:width .6s ease;border-radius:0 4px 4px 0}
+  .foot{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:19px;color:#c07384;z-index:1;pointer-events:none}
+  .fly{position:fixed;pointer-events:none;z-index:30;font-size:22px;will-change:transform}
+  .signed{font-family:Caveat,cursive;font-size:26px;color:var(--rose-d);margin-top:20px}
+  .err{color:#c0392b;font-size:14px;margin-top:10px;display:none}
+  .err.show{display:block}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .line{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><i id="bar"></i></div>
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+
+  <!-- 0. hello -->
+  <section class="screen active" id="s-open" data-p="0">
+    <svg class="rose" width="90" height="140" viewBox="0 0 90 140" aria-hidden="true">
+      <path d="M45 62 Q42 100 45 140" stroke="#4f8a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M44 100 Q24 88 16 100 Q30 110 44 104Z" fill="#5f9b3f"/>
+      <path d="M46 116 Q66 104 74 116 Q60 126 46 120Z" fill="#4f8a3a"/>
+      <path d="M22 38 Q20 66 45 70 Q70 66 68 38 Q58 50 45 46 Q32 50 22 38Z" fill="#b8243f"/>
+      <path d="M28 30 Q26 52 45 56 Q64 52 62 30 Q54 40 45 38 Q36 40 28 30Z" fill="#d93a58"/>
+      <path d="M34 22 Q32 40 45 44 Q58 40 56 22 Q50 30 45 28 Q40 30 34 22Z" fill="#ef5a76"/>
+      <path d="M38 18 Q45 10 52 18 Q50 30 45 32 Q40 30 38 18Z" fill="#ff7d95"/>
+    </svg>
+    <p class="name">Priya</p>
+    <h1 style="font-size:clamp(24px,7vw,32px)">Aaj ke din ke baare mein<br><span class="script">kuch kehna tha 🌹</span></h1>
+    <div class="btns"><button class="btn btn-yes" data-go="s-recap">Bolo na 🙈</button></div>
+    <p class="hint">(3 minute lagenge. Museum of Illusion ki line se kam 😄)</p>
+  </section>
+
+  <!-- 1. recap -->
+  <section class="screen" id="s-recap" data-p="1">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="kicker">Hamara aaj ka din 📖</p>
+      <h2>Ek din, itni saari yaadein</h2>
+      <div class="tl">
+        <div class="stop line"><span class="dot">🙏</span><b>Bangla Sahib</b><small>sabse pehle, saath mein sar jhukaya. Shuruaat isse acchi kya hoti</small></div>
+        <div class="stop line"><span class="dot">🌀</span><b>Museum of Illusion</b><small>sab kuch illusion tha, bas tum real lagi 😌</small></div>
+        <div class="stop line"><span class="dot">🌮</span><b>Street food</b><small>teekha tha, par company meethi thi</small></div>
+        <div class="stop line"><span class="dot">💬</span><b>Baatein, baatein, aur baatein</b><small>time kab nikla, pata hi nahi chala</small></div>
+        <div class="stop line"><span class="dot">🕯️</span><b>Candle light dinner</b><small>candle fake thi, feelings bilkul nahi 😄</small></div>
+        <div class="stop line"><span class="dot">🌹</span><b>Ek gulab, tumhare liye</b><small>tumhari smile gulab se zyada pyaari thi</small></div>
+        <div class="stop line"><span class="dot">🤗</span><b>Hug aur haath pakadna</b><small>wo pal abhi bhi dimaag se nahi ja raha 🙈</small></div>
+      </div>
+      <p class="total line">Total: mera ab tak ka favourite din 💗</p>
+      <div class="btns"><button class="btn btn-yes" data-go="s-feel">Mera bhi 🥹 aage</button></div>
+    </div>
+  </section>
+
+  <!-- 2. how do you feel -->
+  <section class="screen" id="s-feel" data-p="2">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">🫣</span>
+      <h2>Sach sach batao,<br><span class="script">kaisa feel ho raha hai?</span></h2>
+      <p class="hint">Jitne sahi lagein, sab chun lo</p>
+      <div class="chips" data-multi="feel">
+        <button class="chip" data-v="Bahut khush 🥰">Bahut khush 🥰</button>
+        <button class="chip" data-v="Butterflies 🦋">Butterflies 🦋</button>
+        <button class="chip" data-v="Safe aur comfortable 🤍">Safe aur comfortable 🤍</button>
+        <button class="chip" data-v="Abhi bhi smile aa rahi hai 😊">Abhi bhi smile aa rahi hai 😊</button>
+        <button class="chip" data-v="Thoda sharma rahi hoon 🙈">Thoda sharma rahi hoon 🙈</button>
+        <button class="chip" data-v="Thoda confused 🤔">Thoda confused 🤔</button>
+        <button class="chip" data-v="Thak gayi 😴">Thak gayi 😴</button>
+      </div>
+      <textarea id="feelText" style="margin-top:18px" placeholder="apne words mein bhi bata sakti ho… (optional)"></textarea>
+      <div class="btns"><button class="btn btn-yes" id="feelNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 3. rate the date -->
+  <section class="screen" id="s-rate" data-p="3">
+    <div class="card">
+      <div class="tape"></div>
+      <h2>Date ko kitne<br><span class="script">gulab doge? 🌹</span></h2>
+      <p class="hint">Honest rating. Main sambhal lunga 😅</p>
+      <div class="rate" data-rate="rating" data-icon="🌹"></div>
+      <p class="rate-say" data-rsay="rating"></p>
+      <div class="sub-q">
+        <p class="big">Aur <em>best part</em> kya tha?</p>
+        <div class="chips" data-multi="best">
+          <button class="chip" data-v="Bangla Sahib 🙏">Bangla Sahib 🙏</button>
+          <button class="chip" data-v="Museum of Illusion 🌀">Museum of Illusion 🌀</button>
+          <button class="chip" data-v="Street food 🌮">Street food 🌮</button>
+          <button class="chip" data-v="Baatein 💬">Baatein 💬</button>
+          <button class="chip" data-v="Candle light dinner 🕯️">Candle light dinner 🕯️</button>
+          <button class="chip" data-v="Gulab 🌹">Gulab 🌹</button>
+          <button class="chip" data-v="Hug 🤗">Hug 🤗</button>
+          <button class="chip" data-v="Haath pakadna 🤝">Haath pakadna 🤝</button>
+        </div>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="rateNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 4. rate me -->
+  <section class="screen" id="s-me" data-p="4">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">😎</span>
+      <h2>Ab mujhe rate karo</h2>
+      <p class="hint">Dil pe haath rakh ke. Main ro lunga, par baad mein 😂</p>
+      <div class="rblock">
+        <h3>Looks 👀</h3>
+        <div class="rate" data-rate="looks" data-icon="😍"></div>
+        <p class="rate-say" data-rsay="looks"></p>
+      </div>
+      <div class="rblock">
+        <h3>Baatein 💬</h3>
+        <div class="rate" data-rate="talks" data-icon="💬"></div>
+        <p class="rate-say" data-rsay="talks"></p>
+      </div>
+      <div class="rblock">
+        <h3>Overall, as a banda 🙋‍♂️</h3>
+        <div class="rate" data-rate="overall" data-icon="💗"></div>
+        <p class="rate-say" data-rsay="overall"></p>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="meNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 5. trust -->
+  <section class="screen" id="s-trust" data-p="5">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">🤝</span>
+      <p class="kicker">Ab thodi serious baat…</p>
+      <h2>Kya tum mujh pe<br><span class="script">bharosa karogi?</span></h2>
+      <p class="hint">Main jaanta hoon bharosa time leta hai. Jo sach hai wahi chuno.</p>
+      <div class="chips col" data-single="trust">
+        <button class="chip" data-v="Haan, karti hoon 🤍">Haan, karti hoon 🤍</button>
+        <button class="chip" data-v="Dheere dheere ho raha hai 🌱">Dheere dheere ho raha hai 🌱</button>
+        <button class="chip" data-v="Abhi thoda time lagega 🙂">Abhi thoda time lagega 🙂</button>
+      </div>
+      <p class="say" data-say="trust"></p>
+      <div class="btns"><button class="btn btn-yes" id="trustNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 6. date me -->
+  <section class="screen" id="s-dateme" data-p="6">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">💗</span>
+      <h2>Kya tum mujhe<br><span class="script">date karna chahogi?</span></h2>
+      <p class="hint">Matlab ek dusre ko aur jaanna, saath mein aage badhna.</p>
+      <div class="chips col" data-single="dateme">
+        <button class="chip" data-v="Haan 💗">Haan 💗</button>
+        <button class="chip" data-v="Haan, par dheere dheere 🐢">Haan, par dheere dheere 🐢</button>
+        <button class="chip" data-v="Pehle thoda aur jaanna hai 🤔">Pehle thoda aur jaanna hai 🤔</button>
+        <button class="chip" data-v="Nahi 🙏">Nahi 🙏</button>
+      </div>
+      <p class="say" data-say="dateme"></p>
+      <div class="btns"><button class="btn btn-yes" id="datemeNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 7. second date -->
+  <section class="screen" id="s-second" data-p="7">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">🎟️</span>
+      <h2>Second date pe chalogi?</h2>
+      <div class="chips col" data-single="second">
+        <button class="chip" data-v="Haan, chalte hain 💗">Haan, chalte hain 💗</button>
+        <button class="chip" data-v="Haan, par thoda time baad 🙂">Haan, par thoda time baad 🙂</button>
+        <button class="chip" data-v="Pata nahi abhi 🤔">Pata nahi abhi 🤔</button>
+        <button class="chip" data-v="Nahi 🙏">Nahi 🙏</button>
+      </div>
+      <p class="say" data-say="second"></p>
+
+      <div class="reveal" id="planBox">
+        <p class="big">Is baar <em>tum plan karo</em>, main bas aa jaunga 😌</p>
+        <p class="hint">Jo abhi pata hai wahi bhar do. Baaki text pe.</p>
+        <div class="field">
+          <label for="pDate">📅 Kis din?</label>
+          <input type="date" id="pDate">
+        </div>
+        <div class="field">
+          <label>⏰ Kab?</label>
+          <div class="chips" data-single="slot">
+            <button class="chip" data-v="Subah ☀️">Subah ☀️</button>
+            <button class="chip" data-v="Dopahar 🌤️">Dopahar 🌤️</button>
+            <button class="chip" data-v="Shaam 🌆">Shaam 🌆</button>
+            <button class="chip" data-v="Raat 🌙">Raat 🌙</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>📍 Kahan, kya karein?</label>
+          <div class="chips" data-multi="ideas">
+            <button class="chip" data-v="Cute cafe ☕">Cute cafe ☕</button>
+            <button class="chip" data-v="Asli candle light dinner 🕯️">Asli candle light dinner 🕯️</button>
+            <button class="chip" data-v="Movie 🎬">Movie 🎬</button>
+            <button class="chip" data-v="Street food round 2 🌮">Street food round 2 🌮</button>
+            <button class="chip" data-v="Long drive 🚗">Long drive 🚗</button>
+            <button class="chip" data-v="India Gate walk 🌃">India Gate walk 🌃</button>
+            <button class="chip" data-v="Games 🎳">Games 🎳</button>
+            <button class="chip" data-v="Surprise me 🎁">Surprise me 🎁</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pNote">✍️ Jagah ka naam ya koi idea?</label>
+          <input type="text" id="pNote" placeholder="optional" maxlength="160">
+        </div>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="secondNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 8. mine -->
+  <section class="screen" id="s-mine" data-p="8">
+    <div class="card stack">
+      <div class="tape"></div>
+      <span class="mine line">💗</span>
+      <p class="line kicker">Aur ab, sabse pyaara sawaal…</p>
+      <p class="line big">Bangla Sahib se lekar us gulab tak, aaj har pal mein ek hi baat mann mein thi.</p>
+      <h2 class="line">Priya, kya main tumhe<br><span class="script">"meri" bol sakta hoon? 🌹</span></h2>
+      <div class="line">
+        <div class="chips col" data-single="mine">
+          <button class="chip" data-v="Haan, tumhari hoon 💗">Haan, tumhari hoon 💗</button>
+          <button class="chip" data-v="Haan, par abhi secret rakho 🤫">Haan, par abhi secret rakho 🤫</button>
+          <button class="chip" data-v="Thoda aur time do 🙂">Thoda aur time do 🙂</button>
+          <button class="chip" data-v="Abhi nahi 🙏">Abhi nahi 🙏</button>
+        </div>
+        <p class="say" data-say="mine"></p>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="mineNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 9. message + send -->
+  <section class="screen" id="s-msg" data-p="9">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="kicker">Last step, pakka 🤞</p>
+      <h2>Kuch kehna hai mujhse?</h2>
+      <p style="margin:8px 0 16px">Kuch bhi: tareef, shikayat, ya "agli baar candle asli lana" 😄</p>
+      <textarea id="msg" placeholder="Suno…"></textarea>
+      <div class="btns"><button class="btn btn-yes" id="sendBtn">Bhej do 🌹</button></div>
+      <p class="err" id="err">Uff, network ne dhoka de diya 😩 Ek baar phir try karo?</p>
+    </div>
+  </section>
+
+  <!-- 10. done -->
+  <section class="screen" id="s-done" data-p="10">
+    <div class="card stack">
+      <div class="tape"></div>
+      <span class="emoji line" id="doneEmoji">🌹</span>
+      <h2 class="line" id="doneTitle">Pahunch gaya mere paas.</h2>
+      <p class="line big" id="doneText"></p>
+      <p class="line">Aaj ke din ke liye thank you, Priya. Sach mein 🤍</p>
+      <p class="line signed">tumhara gulab wala 🌹</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="foot">ek gulab aur bahut saare pyaar se bana ♡</div>
+
+<script>
+(function(){
+  "use strict";
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '90500db2-9996-439f-a0f9-f9d5c2e0e7e8';
+  var STORE = 'priya-date-v1';
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pick = function(a){ return a[Math.floor(Math.random()*a.length)]; };
+  var ORDER = ['s-open','s-recap','s-feel','s-rate','s-me','s-trust','s-dateme','s-second','s-mine','s-msg','s-done'];
+
+  /* ---------- state ---------- */
+  var state = { screen:'s-open', feel:[], feelText:'', rating:0, best:[], looks:0, talks:0, overall:0, trust:'', dateme:'', second:'', pDate:'', slot:'', ideas:[], pNote:'', mine:'', msg:'', sent:false };
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(_){} }
+  function load(){ try{ var j=JSON.parse(localStorage.getItem(STORE)||'null'); if(j) for(var k in j) state[k]=j[k]; }catch(_){} }
+
+  /* ---------- ambience ---------- */
+  if(!reduce){
+    var pz=$('#petals');
+    for(var p=0;p<16;p++){
+      var el=document.createElement('i');
+      el.style.left=(Math.random()*100)+'%';
+      var sc=.6+Math.random()*.8; el.style.width=(12*sc)+'px'; el.style.height=(16*sc)+'px';
+      el.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      el.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      el.style.animationDuration=(11+Math.random()*12)+'s';
+      el.style.animationDelay=(-Math.random()*22)+'s';
+      pz.appendChild(el);
+    }
+  }
+  function burst(x,y,n){
+    if(reduce) return;
+    for(var i=0;i<(n||20);i++) (function(){
+      var e=document.createElement('div'); e.className='fly';
+      e.textContent=pick(['🌹','✨','💗','🌸','💕','💫']);
+      e.style.left=x+'px'; e.style.top=y+'px'; e.style.fontSize=(12+Math.random()*18)+'px';
+      document.body.appendChild(e);
+      var a=Math.random()*Math.PI*2, d=60+Math.random()*150, dx=Math.cos(a)*d, dy=Math.sin(a)*d-90,
+          t0=performance.now(), dur=900+Math.random()*700;
+      requestAnimationFrame(function fr(t){
+        var k=(t-t0)/dur; if(k>=1){ e.remove(); return; }
+        e.style.transform='translate('+dx*k+'px,'+(dy*k+90*k*k)+'px) rotate('+(220*k)+'deg)';
+        e.style.opacity=String(1-k); requestAnimationFrame(fr);
+      });
+    })();
+  }
+  function rain(){
+    if(reduce) return;
+    for(var i=0;i<6;i++) (function(i){ setTimeout(function(){ burst(innerWidth*(.15+Math.random()*.7), innerHeight*(.2+Math.random()*.4), 24); }, i*260); })(i);
+  }
+  var tt, toastEl=$('#toast');
+  function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ toastEl.classList.remove('show'); }, 2800); }
+
+  /* ---------- navigation ---------- */
+  function show(id, fromHistory){
+    $$('.screen').forEach(function(s){ s.classList.remove('active'); });
+    var el=document.getElementById(id); el.classList.add('active');
+    state.screen=id; save();
+    if(!fromHistory){ try{ history.pushState({s:id},'',location.pathname); }catch(_){} }
+    $('#bar').style.width=(+el.dataset.p/(ORDER.length-1)*100)+'%';
+    window.scrollTo({top:0,behavior:'smooth'});
+    var lines=$$('.line',el);
+    lines.forEach(function(l){ l.classList.remove('in'); });
+    lines.forEach(function(l,k){ setTimeout(function(){ l.classList.add('in'); }, reduce?0:(250+k*550)); });
+  }
+  window.addEventListener('popstate', function(e){
+    var id=e.state&&e.state.s; if(state.sent) id='s-done';
+    show(id&&document.getElementById(id)?id:'s-open', true);
+  });
+  function go(id,e){ if(e) burst(e.clientX,e.clientY,14); setTimeout(function(){ show(id); },250); }
+  $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(e){ go(b.dataset.go,e); }); });
+
+  /* ---------- chips ---------- */
+  var SAY = {
+    trust:  { 'Haan, karti hoon 🤍':'Is bharose ko kabhi tootne nahi dunga, koshish poori 🤍', 'Dheere dheere ho raha hai 🌱':'Dheere dheere hi sahi, main ruk ke kamaunga 🌱', 'Abhi thoda time lagega 🙂':'Bilkul 🤍 jitna time chahiye, utna lo' },
+    dateme: { 'Haan 💗':'🥹🥹 main udd raha hoon', 'Haan, par dheere dheere 🐢':'Dheere dheere hi best hai 🐢🤍', 'Pehle thoda aur jaanna hai 🤔':'Fair 🤍 main bhi tumhe aur jaanna chahta hoon', 'Nahi 🙏':'Samajh gaya 🤍 honest rehne ke liye thank you' },
+    second: { 'Haan, chalte hain 💗':'Yesss 🥹 is baar candle asli hogi 🕯️', 'Haan, par thoda time baad 🙂':'Bilkul 🤍 jab tum ready, tab', 'Pata nahi abhi 🤔':'Koi baat nahi, aaram se socho 🤍', 'Nahi 🙏':'Theek hai 🤍 bata diya, yahi bahut hai' },
+    mine:   { 'Haan, tumhari hoon 💗':'Priya 🥹 aaj se tum meri ho, aur main tumhara 💗', 'Haan, par abhi secret rakho 🤫':'Hamara chhota sa secret 🤫💗 safe hai', 'Thoda aur time do 🙂':'Jitna chahiye utna 🤍 main yahin hoon', 'Abhi nahi 🙏':'Samajh gaya 🤍 tumhari marzi sabse pehle' }
+  };
+  var gates = [];
+  function refresh(){ gates.forEach(function(g){ g(); }); }
+  function paintSay(){ $$('[data-say]').forEach(function(s){ var k=s.dataset.say; s.textContent=(SAY[k]&&SAY[k][state[k]])||''; }); }
+  function wantsSecond(){ return state.second.indexOf('Haan')===0; }
+  function paintPlan(){ $('#planBox').classList.toggle('show', wantsSecond()); }
+  $$('.chips[data-single]').forEach(function(wrap){
+    var key=wrap.dataset.single;
+    $$('.chip',wrap).forEach(function(c){
+      c.addEventListener('click', function(e){
+        $$('.chip',wrap).forEach(function(x){ x.classList.remove('on'); });
+        c.classList.add('on'); state[key]=c.dataset.v; save();
+        if(c.dataset.v.indexOf('Haan')===0 || c.dataset.v.indexOf('Dheere')===0) burst(e.clientX,e.clientY,12);
+        if(key==='mine' && c.dataset.v.indexOf('Haan')===0) rain();
+        paintSay(); paintPlan(); refresh();
+      });
+    });
+  });
+  $$('.chips[data-multi]').forEach(function(wrap){
+    var key=wrap.dataset.multi;
+    $$('.chip',wrap).forEach(function(c){
+      c.addEventListener('click', function(e){
+        c.classList.toggle('on');
+        state[key]=$$('.chip.on',wrap).map(function(x){ return x.dataset.v; }); save();
+        if(c.classList.contains('on')){
+          burst(e.clientX,e.clientY,8);
+          var t={ 'Butterflies 🦋':'Same here 🦋🦋', 'Thak gayi 😴':'Itna ghumaya, sorry 😅 aaram karo', 'Hug 🤗':'Mera bhi favourite 🤗', 'Gulab 🌹':'Gulab ko paani dena 🌹', 'Asli candle light dinner 🕯️':'Is baar candle asli, pakka 😂', 'Surprise me 🎁':'Challenge accepted 😎' }[c.dataset.v];
+          if(t) toast(t);
+        }
+        refresh();
+      });
+    });
+  });
+
+  /* ---------- ratings ---------- */
+  var RSAY = {
+    rating:  ['', 'Ouch 😅 par honest ho, respect.', 'Hmm, agli baar better, koshish poori 📝', 'Theek thaak? Next time aur accha 💪', 'Ooo 😌 ek gulab kahan gaya?', 'PAANCH GULAB?! 🌹 main toh udd raha hoon'],
+    looks:   ['', 'Theek hai, gym join karta hoon 😭', 'Hmm, naya haircut try karunga 💇‍♂️', 'Average? Shirt badal ke aaunga 😅', 'Ooo 😏 thank you ji', 'Bas karo, sharma gaya 🙈'],
+    talks:   ['', 'Zyada bol gaya kya 😅', 'Thoda aur interesting banunga 📚', 'Theek thaak, noted 📝', 'Yay, baatein pasand aayi 😌', 'Toh roz baat karein? 🥹'],
+    overall: ['', 'Dil toot gaya, par samajh gaya 🥲', 'Improvement pe kaam chalu 🛠️', 'Pass ho gaya, phew 😮‍💨', 'Almost perfect 😌', 'Full marks?! 💗 frame karwa lunga']
+  };
+  $$('[data-rate]').forEach(function(box){
+    var key=box.dataset.rate, icon=box.dataset.icon;
+    for(var r=1;r<=5;r++) (function(n){
+      var b=document.createElement('button'); b.type='button'; b.textContent=icon;
+      b.setAttribute('role','radio'); b.setAttribute('aria-label',key+' '+n+' / 5');
+      b.addEventListener('click', function(e){
+        state[key]=n; save(); paintRates();
+        if(n>=4) burst(e.clientX,e.clientY,n*4);
+        refresh();
+      });
+      box.appendChild(b);
+    })(r);
+  });
+  function paintRates(){
+    $$('[data-rate]').forEach(function(box){
+      var key=box.dataset.rate;
+      $$('button',box).forEach(function(b,i){ b.classList.toggle('on', i<state[key]); b.setAttribute('aria-checked', String(i+1===state[key])); });
+      var s=$('[data-rsay="'+key+'"]'); if(s) s.textContent=RSAY[key][state[key]]||'';
+    });
+  }
+
+  /* ---------- inputs ---------- */
+  var inputs={ feelText:$('#feelText'), pDate:$('#pDate'), pNote:$('#pNote'), msg:$('#msg') };
+  var today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  inputs.pDate.min=today.toISOString().slice(0,10);
+  Object.keys(inputs).forEach(function(k){
+    ['input','change'].forEach(function(ev){ inputs[k].addEventListener(ev, function(){ state[k]=inputs[k].value; save(); refresh(); }); });
+  });
+
+  /* ---------- gates ---------- */
+  gates.push(function(){ $('#feelNext').disabled=!(state.feel.length||state.feelText.trim()); });
+  gates.push(function(){ $('#rateNext').disabled=!state.rating; });
+  gates.push(function(){ $('#meNext').disabled=!(state.looks&&state.talks&&state.overall); });
+  gates.push(function(){ $('#trustNext').disabled=!state.trust; });
+  gates.push(function(){ $('#datemeNext').disabled=!state.dateme; });
+  gates.push(function(){ $('#secondNext').disabled=!state.second; });
+  gates.push(function(){ $('#mineNext').disabled=!state.mine; });
+  [['#feelNext','s-rate'],['#rateNext','s-me'],['#meNext','s-trust'],['#trustNext','s-dateme'],['#datemeNext','s-second'],['#secondNext','s-mine'],['#mineNext','s-msg']]
+    .forEach(function(p){ $(p[0]).addEventListener('click', function(e){ go(p[1],e); }); });
+
+  function niceDate(s){
+    if(!s) return '';
+    var d=new Date(s+'T00:00:00');
+    try{ return d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(_){ return s; }
+  }
+
+  /* ---------- send ---------- */
+  $('#sendBtn').addEventListener('click', function(){
+    var btn=this, err=$('#err');
+    btn.disabled=true; btn.textContent='Bhej rahi ho… 💨'; err.classList.remove('show');
+    var v=function(x){ return x ? String(x) : 'nothing'; };
+    var stars=function(n,i){ return n + ' / 5  ' + new Array(n+1).join(i); };
+    var plan=wantsSecond();
+    var body = {
+      access_key: ACCESS_KEY,
+      subject: '🌹 Priya ka jawab! Meri? ' + state.mine + ' · Date ' + state.rating + '/5 · 2nd date: ' + state.second,
+      from_name: 'Priya page 🌹',
+      'Kaisa feel ho raha hai': v(state.feel.join(', ')),
+      'Apne words mein': v(state.feelText.trim()),
+      'Date rating': stars(state.rating,'🌹'),
+      'Best part': v(state.best.join(', ')),
+      'Mujhe rating: Looks': stars(state.looks,'😍'),
+      'Mujhe rating: Baatein': stars(state.talks,'💬'),
+      'Mujhe rating: Overall': stars(state.overall,'💗'),
+      'Bharosa karogi?': v(state.trust),
+      'Date karna chahogi?': v(state.dateme),
+      'Second date?': v(state.second),
+      '2nd date: din': plan ? v(niceDate(state.pDate)) : 'n/a',
+      '2nd date: kab': plan ? v(state.slot) : 'n/a',
+      '2nd date: kahan, kya': plan ? v(state.ideas.join(', ')) : 'n/a',
+      '2nd date: jagah ya idea': plan ? v(state.pNote.trim()) : 'n/a',
+      'Kya main tumhe meri bol sakta hoon?': v(state.mine),
+      'Uska message': v(state.msg.trim()),
+      'Submitted at': new Date().toLocaleString()
+    };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+    fetch(FORM_ENDPOINT,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+                         body:JSON.stringify(body), signal: ctrl?ctrl.signal:undefined })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        if(!j.success) throw new Error(j.message||'failed');
+        state.sent=true; save(); finish(); rain();
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        btn.disabled=false; btn.textContent='Phir se bhejo 🌹'; err.classList.add('show');
+      });
+  });
+
+  function finish(){
+    var mine=state.mine.indexOf('Haan')===0;
+    if(mine){
+      $('#doneEmoji').textContent='🌹💗';
+      $('#doneTitle').innerHTML='Meri Priya 🥹<br><span class="script">ab ye official hai</span>';
+      $('#doneText').innerHTML= wantsSecond()
+        ? 'Second date ki details <em>text pe fix</em> karte hain. Aur haan, is baar candle asli hogi 🕯️'
+        : 'Tumhara har jawab dil mein save ho gaya. <em>Jab bhi mann ho, bas ek text</em> 📱';
+    } else if(wantsSecond() || state.dateme.indexOf('Haan')===0){
+      $('#doneEmoji').textContent='🌹';
+      $('#doneTitle').innerHTML='Mil gaya!<br><span class="script">tumhari speed se chalenge 🤍</span>';
+      $('#doneText').innerHTML='Koi jaldi nahi. <em>Agli mulaqat</em> ka wait rahega 🌹';
+    } else {
+      $('#doneEmoji').textContent='🤍';
+      $('#doneTitle').innerHTML='Tumhara jawab mil gaya.';
+      $('#doneText').innerHTML='Jo bhi tumne kaha, uski <em>poori respect</em> hai. Aaj ka din phir bhi meri yaadon mein sabse pyaara rahega 🌹';
+    }
+    show('s-done');
+  }
+
+  /* ---------- restore ---------- */
+  load();
+  Object.keys(inputs).forEach(function(k){ inputs[k].value=state[k]; });
+  $$('.chips[data-single]').forEach(function(w){ $$('.chip',w).forEach(function(c){ c.classList.toggle('on', state[w.dataset.single]===c.dataset.v); }); });
+  $$('.chips[data-multi]').forEach(function(w){ $$('.chip',w).forEach(function(c){ c.classList.toggle('on', state[w.dataset.multi].indexOf(c.dataset.v)>-1); }); });
+  paintRates(); paintSay(); paintPlan(); refresh();
+  try{ history.replaceState({s:'s-open'},'',location.pathname); }catch(_){}
+  if(state.sent) finish();
+  else if(state.screen && state.screen!=='s-open' && document.getElementById(state.screen)) show(state.screen);
+  else show('s-open', true);
+})();
+</script>
+</body>
+</html>
