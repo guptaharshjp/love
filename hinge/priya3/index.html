@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priya, date 2 ke baad 🍫</title>
+<meta name="description" content="Arcade, bowling, pav bhaji, golgappe, long walk aur dark chocolate. Aur kuch dil ki baatein.">
+<meta name="theme-color" content="#ffe1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#fff6f4; --bg2:#ffd6de; --ink:#4a1a26; --soft:#8a5160; --rose:#e0435f; --rose-d:#b8243f;
+    --choc:#5a3221; --line:#f6c6d0; --card:#ffffffe8; --plum:#5e1f36; --shadow:0 18px 50px -18px #b8243f66;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:Nunito,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1100px 700px at 15% -10%,#fff2ee 0,transparent 60%),
+               radial-gradient(900px 700px at 110% 110%,#ffbccb 0,transparent 55%),
+               linear-gradient(165deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;min-height:100%;overflow-x:hidden;
+  }
+  #float{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  #float i{position:absolute;bottom:-40px;font-style:normal;opacity:.35;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),-115vh) rotate(var(--rot))}}
+
+  main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:28px 16px 64px}
+  .screen{display:none;width:100%;max-width:460px;text-align:center}
+  .screen.active{display:block;animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:32px 22px 26px;position:relative}
+  .tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);
+        background:#ffc0cccc;border-radius:3px;box-shadow:0 2px 6px #0001}
+
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  h1{font-size:clamp(26px,7.6vw,34px)}
+  h2{font-size:clamp(23px,6.4vw,30px)}
+  .script{font-family:Caveat,cursive;font-weight:700;color:var(--rose-d);font-size:clamp(27px,7.4vw,36px);line-height:1.1}
+  .kicker{font-family:Caveat,cursive;font-size:24px;color:var(--soft);margin-bottom:6px}
+  p{font-size:17px;line-height:1.6;color:var(--soft)}
+  .big{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.55;color:var(--ink)}
+  .big em{color:var(--rose-d);font-style:italic}
+  .stack>*+*{margin-top:14px}
+  .emoji{font-size:44px;margin-bottom:8px;display:block}
+  .hint{font-size:14px;margin-top:10px}
+  .name{font-family:Caveat,cursive;font-weight:700;font-size:clamp(56px,17vw,80px);color:var(--rose-d);line-height:1;margin-bottom:4px}
+  .left{text-align:left}
+
+  .line{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+  .line.in{opacity:1;transform:none}
+
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .btn{padding:14px 26px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+  .btn:active{transform:scale(.96)}
+  .btn-yes{background:linear-gradient(135deg,#ff6f8c,var(--rose-d));color:#fff;box-shadow:0 10px 24px -8px var(--rose-d)}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  /* score card */
+  .score{background:#1f1430;border-radius:20px;padding:16px 14px 14px;color:#fff;text-align:left;box-shadow:0 14px 34px -16px #1f1430cc;font-family:"Courier New",ui-monospace,monospace}
+  .score h3{font-family:Nunito,sans-serif;font-weight:800;letter-spacing:.14em;font-size:13px;color:#ff9ab3;text-align:center;margin-bottom:8px}
+  .srow{display:flex;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px dashed #ffffff26;font-size:15px}
+  .srow:last-child{border-bottom:0}
+  .srow .ic{font-size:22px;width:28px;text-align:center}
+  .srow b{flex:1;font-weight:700}
+  .srow b small{display:block;font-weight:400;color:#ffd1dc;font-size:12.5px;margin-top:1px}
+  .srow span{color:#7dffb0;font-weight:700;white-space:nowrap;font-size:13px}
+  .hi{margin-top:12px;text-align:center;font-family:Caveat,cursive;font-size:28px;color:var(--rose-d)}
+
+  .rate{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .rate button{font-size:36px;background:none;filter:grayscale(1);opacity:.3;transition:all .25s cubic-bezier(.2,.9,.3,1.5);padding:2px}
+  .rate button.on{filter:none;opacity:1;transform:scale(1.12) rotate(-6deg)}
+  .rate-say{font-family:Caveat,cursive;font-size:23px;color:var(--rose-d);min-height:30px;margin-top:8px}
+
+  .ask{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 14px;margin-top:14px;text-align:left}
+  .ask h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px;display:flex;gap:10px;align-items:center}
+  .ask h3 span{font-size:28px}
+  .ask .chips{justify-content:flex-start;margin-top:10px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .chips.col{flex-direction:column;align-items:stretch}
+  .chip{padding:10px 15px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;transition:all .2s}
+  .chips.col .chip{border-radius:18px;padding:13px 16px;font-size:16px;text-align:left}
+  .chip.on{background:var(--rose);border-color:var(--rose);color:#fff;transform:scale(1.03)}
+  .say{font-family:Caveat,cursive;font-size:22px;color:var(--rose-d);margin-top:10px}
+  .say:empty{display:none}
+
+  .field{text-align:left;margin-top:20px}
+  .field>label{display:block;font-family:Caveat,cursive;font-size:24px;color:var(--ink);margin-bottom:6px}
+  input[type=date],input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff8f9;
+        border:2px solid var(--line);border-radius:16px;padding:12px 14px;outline:none;transition:border-color .2s}
+  input:focus,textarea:focus{border-color:var(--rose)}
+  textarea{resize:vertical;min-height:92px}
+  .reveal{display:none;margin-top:18px;text-align:left}
+  .reveal.show{display:block;animation:pop .5s ease}
+  .reveal label{display:block;font-family:Caveat,cursive;font-size:23px;color:var(--ink);margin-bottom:8px}
+
+  /* pledge */
+  .pledge{list-style:none;text-align:left;margin-top:6px}
+  .pledge li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 14px;margin-top:10px}
+  .pledge li span{font-size:24px;line-height:1.2}
+  .pledge li b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;color:var(--ink);line-height:1.4}
+  .pledge li small{display:block;font-family:Nunito,sans-serif;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+
+  .heart{font-size:72px;display:block;animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:20;
+         background:var(--plum);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;
+         box-shadow:0 10px 30px -10px #000a;transition:all .35s cubic-bezier(.2,.9,.3,1.3);max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:10;background:#ffffff80}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9aae,var(--rose-d));transition:width .6s ease;border-radius:0 4px 4px 0}
+  .foot{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:19px;color:#c07384;z-index:1;pointer-events:none}
+  .fly{position:fixed;pointer-events:none;z-index:30;font-size:22px;will-change:transform}
+  .signed{font-family:Caveat,cursive;font-size:26px;color:var(--rose-d);margin-top:20px}
+  .err{color:#c0392b;font-size:14px;margin-top:10px;display:none}
+  .err.show{display:block}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .line{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><i id="bar"></i></div>
+<div id="float" aria-hidden="true"></div>
+
+<main>
+
+  <!-- 0. hello -->
+  <section class="screen active" id="s-open" data-p="0">
+    <p class="kicker">oye 👋</p>
+    <p class="name">Priya</p>
+    <h1>Date number 2, done ✔<br><span class="script">aur Sunday ka wait bhi nahi hua 😄</span></h1>
+    <div class="btns"><button class="btn btn-yes" data-go="s-recap">Haan haan, bolo 🙈</button></div>
+    <p class="hint">(3 minute. ek golgappe ki plate jitna time 😋)</p>
+  </section>
+
+  <!-- 1. recap -->
+  <section class="screen" id="s-recap" data-p="1">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="kicker">Kal ka scorecard 🕹️</p>
+      <div class="score">
+        <h3>★ HIGH SCORE ★ PLAYER 1 + PLAYER 2 ★</h3>
+        <div class="srow line"><span class="ic">🕹️</span><b>Arcade<small>A ✔ letter unlock ho gaya</small></b><span>+100</span></div>
+        <div class="srow line"><span class="ic">🎳</span><b>Bowling<small>B ✔ kaun jeeta, wo hum nahi discuss karenge 😅</small></b><span>+100</span></div>
+        <div class="srow line"><span class="ic">🍛</span><b>Pav bhaji<small>butter zyada, baatein usse bhi zyada</small></b><span>+200</span></div>
+        <div class="srow line"><span class="ic">🥟</span><b>Golgappe<small>"bhaiya ek aur" wala level</small></b><span>+250</span></div>
+        <div class="srow line"><span class="ic">🌃</span><b>Long walk<small>raasta chhota pad gaya</small></b><span>+500</span></div>
+        <div class="srow line"><span class="ic">🍫</span><b>Dark chocolate<small>thodi kadvi, par din bahut meetha</small></b><span>+300</span></div>
+        <div class="srow line"><span class="ic">💗</span><b>Wo chhote chhote moments<small>jo abhi bhi yaad aa ke smile de rahe hain</small></b><span>∞</span></div>
+      </div>
+      <p class="hi line">New high score: ek aur favourite din 💗</p>
+      <div class="btns"><button class="btn btn-yes" data-go="s-like">Aww 🥹 aage</button></div>
+    </div>
+  </section>
+
+  <!-- 2. how did you like it -->
+  <section class="screen" id="s-like" data-p="2">
+    <div class="card">
+      <div class="tape"></div>
+      <h2>Kaisi lagi date?<br><span class="script">kitni chocolate doge? 🍫</span></h2>
+      <p class="hint">Honest rating please</p>
+      <div class="rate" id="rate" role="radiogroup" aria-label="Date rating"></div>
+      <p class="rate-say" id="rateSay" aria-live="polite"></p>
+      <div style="margin-top:18px;padding-top:18px;border-top:2px dashed var(--line)">
+        <p class="big">Sabse <em>accha</em> kya laga?</p>
+        <div class="chips" data-multi="best">
+          <button class="chip" data-v="Arcade 🕹️">Arcade 🕹️</button>
+          <button class="chip" data-v="Bowling 🎳">Bowling 🎳</button>
+          <button class="chip" data-v="Pav bhaji 🍛">Pav bhaji 🍛</button>
+          <button class="chip" data-v="Golgappe 🥟">Golgappe 🥟</button>
+          <button class="chip" data-v="Long walk 🌃">Long walk 🌃</button>
+          <button class="chip" data-v="Dark chocolate 🍫">Dark chocolate 🍫</button>
+          <button class="chip" data-v="Baatein 💬">Baatein 💬</button>
+          <button class="chip" data-v="Tum 🙈">Tum 🙈</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="likeText">💭 Ek pal jo yaad reh gaya?</label>
+        <textarea id="likeText" placeholder="optional, par padhna accha lagega 🙈"></textarea>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="likeNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 3. check-in + sorry -->
+  <section class="screen" id="s-sorry" data-p="3">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">🙏</span>
+      <p class="kicker">Ab ek zaroori sawaal, dil se</p>
+      <h2>Kya kisi bhi pal tumhe<br><span class="script">bura ya uncomfortable laga?</span></h2>
+      <p class="big" style="margin-top:12px;font-size:18px">Mera touch, hug, kiss, ya kuch bhi. <em>Sach batana.</em> Main naraz nahi hounga, bas samjhunga.</p>
+      <div class="chips col" data-single="hurt">
+        <button class="chip" data-v="Nahi, sab theek tha 🤍">Nahi, sab theek tha 🤍</button>
+        <button class="chip" data-v="Ek do pal thoda ajeeb laga 😕">Ek do pal thoda ajeeb laga 😕</button>
+        <button class="chip" data-v="Haan, kuch cheezein acchi nahi lagi 🙁">Haan, kuch cheezein acchi nahi lagi 🙁</button>
+      </div>
+      <div class="reveal" id="hurtBox">
+        <label for="hurtText">Kya tha? Jitna comfortable ho, utna batao 🤍</label>
+        <textarea id="hurtText" placeholder="bina jhijhak likho… (optional)"></textarea>
+      </div>
+      <div class="reveal" id="sorryLine" style="text-align:center">
+        <p class="big" id="sorryText"></p>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="sorryNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 4. my word -->
+  <section class="screen" id="s-pledge" data-p="4">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="kicker">Meri taraf se, pakki baatein ✍️</p>
+      <h2>Jaise maine kaha tha…</h2>
+      <ul class="pledge">
+        <li class="line"><span>🙅‍♂️</span><b>Koi adult baatein nahi<small>na chat pe, na milne pe</small></b></li>
+        <li class="line"><span>🏠</span><b>Flat pe aane ka koi invitation nahi<small>hum bahar milenge, jahan tum comfortable ho</small></b></li>
+        <li class="line"><span>🚫</span><b>Koi kiss nahi<small>tumhari comfort meri pehli priority hai</small></b></li>
+        <li class="line"><span>🛡️</span><b>Tumhara har darr hatane ki poori koshish<small>jo bhi darr ho, mujhse bol dena. Sunne ke liye hamesha hoon</small></b></li>
+      </ul>
+      <div class="line" style="margin-top:20px">
+        <p class="big">Ab thoda <em>better</em> feel ho raha hai?</p>
+        <div class="chips" data-single="better">
+          <button class="chip" data-v="Haan, thank you 🤍">Haan, thank you 🤍</button>
+          <button class="chip" data-v="Thoda thoda 🌱">Thoda thoda 🌱</button>
+          <button class="chip" data-v="Abhi kuch aur kehna hai ✍️">Abhi kuch aur kehna hai ✍️</button>
+        </div>
+        <p class="say" data-say="better"></p>
+        <div class="reveal" id="fearBox">
+          <label for="fearText">Bolo, kya darr hai ya kya kehna hai? 🤍</label>
+          <textarea id="fearText" placeholder="main dhyaan se padhunga…"></textarea>
+        </div>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="pledgeNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 5. i like you -->
+  <section class="screen" id="s-like-you" data-p="5">
+    <div class="card stack">
+      <div class="tape"></div>
+      <span class="heart line">💗</span>
+      <p class="line kicker">Ab ek confession…</p>
+      <p class="line big">Arcade ke tickets ho, bowling ki gutter ball ho, ya golgappe ka teekha paani, har cheez mein ek hi baat samajh aayi.</p>
+      <h2 class="line">I like you, Priya.<br><span class="script">sach mein, bahut 🙈</span></h2>
+      <div class="line">
+        <p class="big">Aur tum? <em>Kya tum mujhse pyaar karogi?</em></p>
+        <div class="chips col" data-single="love">
+          <button class="chip" data-v="Shayad already karne lagi hoon 🙈">Shayad already karne lagi hoon 🙈</button>
+          <button class="chip" data-v="Mujhe bhi tum pasand ho 😊">Mujhe bhi tum pasand ho 😊</button>
+          <button class="chip" data-v="Dheere dheere ho jayega 🌱">Dheere dheere ho jayega 🌱</button>
+          <button class="chip" data-v="Abhi pata nahi 🤔">Abhi pata nahi 🤔</button>
+        </div>
+        <p class="say" data-say="love"></p>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="loveNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 6. be with me + name -->
+  <section class="screen" id="s-us" data-p="6">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">💞</span>
+      <p class="kicker">Hum dono ke baare mein…</p>
+      <h2>Do chhote, par bade sawaal</h2>
+
+      <div class="ask">
+        <h3><span>🤝</span>Mere saath rehna chahogi?</h3>
+        <div class="chips" data-single="bewith">
+          <button class="chip" data-v="Haan 💞">Haan 💞</button>
+          <button class="chip" data-v="Haan, dheere dheere 🐢">Haan, dheere dheere 🐢</button>
+          <button class="chip" data-v="Thoda aur time chahiye 🙂">Thoda aur time chahiye 🙂</button>
+        </div>
+        <p class="say" data-say="bewith"></p>
+      </div>
+
+      <div class="ask">
+        <h3><span>🏷️</span>Is rishte ko ek naam dein?</h3>
+        <div class="chips" data-single="name">
+          <button class="chip" data-v="Haan, boyfriend girlfriend 💑">Haan, boyfriend girlfriend 💑</button>
+          <button class="chip" data-v="Haan, par abhi sirf hum dono ko pata ho 🤫">Haan, par abhi sirf hum dono ko pata ho 🤫</button>
+          <button class="chip" data-v="Abhi naam ki jaldi nahi 🙂">Abhi naam ki jaldi nahi 🙂</button>
+        </div>
+        <p class="say" data-say="name"></p>
+      </div>
+
+      <div class="btns"><button class="btn btn-yes" id="usNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 7. third date -->
+  <section class="screen" id="s-third" data-p="7">
+    <div class="card">
+      <div class="tape"></div>
+      <span class="emoji">🔤</span>
+      <p class="kicker">A ✔ B ✔ ab…</p>
+      <h2>Third date pe chalogi?<br><span class="script">C ki baari hai 😄</span></h2>
+      <div class="chips col" data-single="third">
+        <button class="chip" data-v="Haan, C pe chalte hain 💗">Haan, C pe chalte hain 💗</button>
+        <button class="chip" data-v="Haan, par thoda time baad 🙂">Haan, par thoda time baad 🙂</button>
+        <button class="chip" data-v="Pata nahi abhi 🤔">Pata nahi abhi 🤔</button>
+        <button class="chip" data-v="Nahi 🙏">Nahi 🙏</button>
+      </div>
+      <p class="say" data-say="third"></p>
+
+      <div class="reveal" id="planBox">
+        <p class="big">Toh <em>C for…</em> tum chuno 😌</p>
+        <div class="chips" data-single="cIdea" style="justify-content:flex-start">
+          <button class="chip" data-v="Cafe hopping ☕">Cafe hopping ☕</button>
+          <button class="chip" data-v="Chandni Chowk 🛺">Chandni Chowk 🛺</button>
+          <button class="chip" data-v="Comedy show 😂">Comedy show 😂</button>
+          <button class="chip" data-v="Carnival 🎡">Carnival 🎡</button>
+          <button class="chip" data-v="Cycling 🚲">Cycling 🚲</button>
+          <button class="chip" data-v="Chhole bhature 😋">Chhole bhature 😋</button>
+          <button class="chip" data-v="Christmas market 🎄">Christmas market 🎄</button>
+        </div>
+        <div class="field">
+          <label for="pDate">📅 Kis din?</label>
+          <input type="date" id="pDate">
+        </div>
+        <div class="field">
+          <label>⏰ Kab?</label>
+          <div class="chips" data-single="slot">
+            <button class="chip" data-v="Subah ☀️">Subah ☀️</button>
+            <button class="chip" data-v="Dopahar 🌤️">Dopahar 🌤️</button>
+            <button class="chip" data-v="Shaam 🌆">Shaam 🌆</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pNote">✍️ Apna C idea, ya jagah?</label>
+          <input type="text" id="pNote" placeholder="optional" maxlength="160">
+        </div>
+      </div>
+      <div class="btns"><button class="btn btn-yes" id="thirdNext" disabled>Aage →</button></div>
+    </div>
+  </section>
+
+  <!-- 8. message + send -->
+  <section class="screen" id="s-msg" data-p="8">
+    <div class="card">
+      <div class="tape"></div>
+      <p class="kicker">Last step, pakka 🤞</p>
+      <h2>Kuch kehna hai mujhse?</h2>
+      <p style="margin:8px 0 16px">Kuch bhi: tareef, shikayat, ya "bowling mein main jeeti thi" 😄</p>
+      <textarea id="msg" placeholder="Suno…"></textarea>
+      <div class="btns"><button class="btn btn-yes" id="sendBtn">Bhej do 💗</button></div>
+      <p class="err" id="err">Uff, network ne dhoka de diya 😩 Ek baar phir try karo?</p>
+    </div>
+  </section>
+
+  <!-- 9. done -->
+  <section class="screen" id="s-done" data-p="9">
+    <div class="card stack">
+      <div class="tape"></div>
+      <span class="emoji line" id="doneEmoji">💗</span>
+      <h2 class="line" id="doneTitle">Pahunch gaya mere paas.</h2>
+      <p class="line big" id="doneText"></p>
+      <p class="line">Har jawab ke liye thank you, Priya. Sach bolne ke liye bhi 🤍</p>
+      <p class="line signed">tumhara player 2 🕹️🍫</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="foot">golgappe, chocolate aur dil se bana ♡</div>
+
+<script>
+(function(){
+  "use strict";
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '90500db2-9996-439f-a0f9-f9d5c2e0e7e8';
+  var STORE = 'priya-date3-v1';
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pick = function(a){ return a[Math.floor(Math.random()*a.length)]; };
+  var ORDER = ['s-open','s-recap','s-like','s-sorry','s-pledge','s-like-you','s-us','s-third','s-msg','s-done'];
+
+  /* ---------- state ---------- */
+  var state = { screen:'s-open', rating:0, best:[], likeText:'', hurt:'', hurtText:'', better:'', fearText:'', love:'', bewith:'', name:'', third:'', cIdea:'', pDate:'', slot:'', pNote:'', msg:'', sent:false };
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(_){} }
+  function load(){ try{ var j=JSON.parse(localStorage.getItem(STORE)||'null'); if(j) for(var k in j) state[k]=j[k]; }catch(_){} }
+
+  /* ---------- ambience ---------- */
+  if(!reduce){
+    var fz=$('#float');
+    for(var p=0;p<14;p++){
+      var el=document.createElement('i');
+      el.textContent=pick(['💗','🍫','🎳','🕹️','✨','💕']);
+      el.style.left=(Math.random()*100)+'%';
+      el.style.fontSize=(12+Math.random()*16)+'px';
+      el.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      el.style.setProperty('--rot',(Math.random()*90-45)+'deg');
+      el.style.animationDuration=(12+Math.random()*12)+'s';
+      el.style.animationDelay=(-Math.random()*24)+'s';
+      fz.appendChild(el);
+    }
+  }
+  function burst(x,y,n){
+    if(reduce) return;
+    for(var i=0;i<(n||20);i++) (function(){
+      var e=document.createElement('div'); e.className='fly';
+      e.textContent=pick(['💗','✨','🍫','💕','🌸','💫']);
+      e.style.left=x+'px'; e.style.top=y+'px'; e.style.fontSize=(12+Math.random()*18)+'px';
+      document.body.appendChild(e);
+      var a=Math.random()*Math.PI*2, d=60+Math.random()*150, dx=Math.cos(a)*d, dy=Math.sin(a)*d-90,
+          t0=performance.now(), dur=900+Math.random()*700;
+      requestAnimationFrame(function fr(t){
+        var k=(t-t0)/dur; if(k>=1){ e.remove(); return; }
+        e.style.transform='translate('+dx*k+'px,'+(dy*k+90*k*k)+'px) rotate('+(220*k)+'deg)';
+        e.style.opacity=String(1-k); requestAnimationFrame(fr);
+      });
+    })();
+  }
+  function rain(){
+    if(reduce) return;
+    for(var i=0;i<6;i++) (function(i){ setTimeout(function(){ burst(innerWidth*(.15+Math.random()*.7), innerHeight*(.2+Math.random()*.4), 24); }, i*260); })(i);
+  }
+  var tt, toastEl=$('#toast');
+  function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){ toastEl.classList.remove('show'); }, 2800); }
+
+  /* ---------- navigation ---------- */
+  function show(id, fromHistory){
+    $$('.screen').forEach(function(s){ s.classList.remove('active'); });
+    var el=document.getElementById(id); el.classList.add('active');
+    state.screen=id; save();
+    if(!fromHistory){ try{ history.pushState({s:id},'',location.pathname); }catch(_){} }
+    $('#bar').style.width=(+el.dataset.p/(ORDER.length-1)*100)+'%';
+    window.scrollTo({top:0,behavior:'smooth'});
+    var lines=$$('.line',el);
+    lines.forEach(function(l){ l.classList.remove('in'); });
+    lines.forEach(function(l,k){ setTimeout(function(){ l.classList.add('in'); }, reduce?0:(250+k*550)); });
+  }
+  window.addEventListener('popstate', function(e){
+    var id=e.state&&e.state.s; if(state.sent) id='s-done';
+    show(id&&document.getElementById(id)?id:'s-open', true);
+  });
+  function go(id,e){ if(e) burst(e.clientX,e.clientY,14); setTimeout(function(){ show(id); },250); }
+  $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(e){ go(b.dataset.go,e); }); });
+
+  /* ---------- chips ---------- */
+  var SAY = {
+    better: { 'Haan, thank you 🤍':'Thank you mujh pe bharosa rakhne ke liye 🤍', 'Thoda thoda 🌱':'Theek hai 🤍 baaki main apne kaam se dikhaunga', 'Abhi kuch aur kehna hai ✍️':'Bilkul, likho 👇 main sun raha hoon' },
+    love:   { 'Shayad already karne lagi hoon 🙈':'Priya 🥹 dil ne abhi backflip maara', 'Mujhe bhi tum pasand ho 😊':'Ye sunke din ban gaya 😊💗', 'Dheere dheere ho jayega 🌱':'Dheere dheere hi sabse sundar hota hai 🌱', 'Abhi pata nahi 🤔':'Bilkul theek 🤍 koi jaldi nahi' },
+    bewith: { 'Haan 💞':'🥹 dil garden garden ho gaya', 'Haan, dheere dheere 🐢':'Tumhari speed, meri speed 🐢🤍', 'Thoda aur time chahiye 🙂':'Jitna chahiye, main yahin hoon 🤍' },
+    name:   { 'Haan, boyfriend girlfriend 💑':'Official?! 💑 main abhi se khush hoon', 'Haan, par abhi sirf hum dono ko pata ho 🤫':'Hamara pyaara sa secret 🤫💗', 'Abhi naam ki jaldi nahi 🙂':'Naam baad mein, saath abhi 🤍' },
+    third:  { 'Haan, C pe chalte hain 💗':'Yesss 🥳 C ab tumhare haath mein', 'Haan, par thoda time baad 🙂':'Bilkul 🤍 jab tum ready, tab', 'Pata nahi abhi 🤔':'Koi baat nahi, aaram se socho 🤍', 'Nahi 🙏':'Samajh gaya 🤍 bata diya, yahi bahut hai' }
+  };
+  var SORRY = {
+    'Nahi, sab theek tha 🤍':'Thank you 🤍 phir bhi, agar kabhi kuch bhi ajeeb lage, <em>usi waqt bol dena.</em> Main ruk jaunga.',
+    'Ek do pal thoda ajeeb laga 😕':'Uske liye <em>dil se sorry</em> 🙏 Mujhe pehle poochna chahiye tha. Aage se dhyaan rakhunga.',
+    'Haan, kuch cheezein acchi nahi lagi 🙁':'Mujhe sach mein <em>bahut sorry</em> 🙏 Tumhe aisa feel nahi hona chahiye tha. Aage se tumhari haan ke bina kuch nahi.'
+  };
+  var gates = [];
+  function refresh(){ gates.forEach(function(g){ g(); }); }
+  function paintSay(){ $$('[data-say]').forEach(function(s){ var k=s.dataset.say; s.textContent=(SAY[k]&&SAY[k][state[k]])||''; }); }
+  function wantsThird(){ return state.third.indexOf('Haan')===0; }
+  function paintReveals(){
+    $('#hurtBox').classList.toggle('show', !!state.hurt && state.hurt!=='Nahi, sab theek tha 🤍');
+    $('#sorryLine').classList.toggle('show', !!state.hurt);
+    $('#sorryText').innerHTML = SORRY[state.hurt]||'';
+    $('#fearBox').classList.toggle('show', state.better==='Abhi kuch aur kehna hai ✍️');
+    $('#planBox').classList.toggle('show', wantsThird());
+  }
+  $$('.chips[data-single]').forEach(function(wrap){
+    var key=wrap.dataset.single;
+    $$('.chip',wrap).forEach(function(c){
+      c.addEventListener('click', function(e){
+        $$('.chip',wrap).forEach(function(x){ x.classList.remove('on'); });
+        c.classList.add('on'); state[key]=c.dataset.v; save();
+        if(key!=='hurt' && /^(Haan|Shayad|Mujhe bhi)/.test(c.dataset.v)) burst(e.clientX,e.clientY,12);
+        if(key==='name' && c.dataset.v.indexOf('Haan')===0) rain();
+        paintSay(); paintReveals(); refresh();
+      });
+    });
+  });
+  $$('.chips[data-multi]').forEach(function(wrap){
+    var key=wrap.dataset.multi;
+    $$('.chip',wrap).forEach(function(c){
+      c.addEventListener('click', function(e){
+        c.classList.toggle('on');
+        state[key]=$$('.chip.on',wrap).map(function(x){ return x.dataset.v; }); save();
+        if(c.classList.contains('on')){
+          burst(e.clientX,e.clientY,8);
+          var t={ 'Golgappe 🥟':'Agli baar count karenge kisne zyada khaye 🥟', 'Bowling 🎳':'Rematch pakka 🎳😤', 'Tum 🙈':'Ruko, screenshot le raha hoon 📸', 'Dark chocolate 🍫':'Agli baar double 🍫🍫', 'Long walk 🌃':'Agli baar aur lambi 🌃' }[c.dataset.v];
+          if(t) toast(t);
+        }
+        refresh();
+      });
+    });
+  });
+
+  /* ---------- rating ---------- */
+  var RATE_SAY = ['', 'Ouch 😅 par honest ho, respect.', 'Hmm, agli baar better, koshish poori 📝', 'Theek thaak? Next time aur accha 💪', 'Ooo 😌 ek chocolate kahan gayi?', 'PAANCH?! 🍫 main toh pighal gaya'];
+  var rateBox=$('#rate');
+  for(var r=1;r<=5;r++) (function(n){
+    var b=document.createElement('button'); b.type='button'; b.textContent='🍫';
+    b.setAttribute('role','radio'); b.setAttribute('aria-label',n+' / 5');
+    b.addEventListener('click', function(e){
+      state.rating=n; save(); paintRate();
+      if(n>=4) burst(e.clientX,e.clientY,n*5);
+      refresh();
+    });
+    rateBox.appendChild(b);
+  })(r);
+  function paintRate(){
+    $$('button',rateBox).forEach(function(b,i){ b.classList.toggle('on', i<state.rating); b.setAttribute('aria-checked', String(i+1===state.rating)); });
+    $('#rateSay').textContent=RATE_SAY[state.rating]||'';
+  }
+
+  /* ---------- inputs ---------- */
+  var inputs={ likeText:$('#likeText'), hurtText:$('#hurtText'), fearText:$('#fearText'), pDate:$('#pDate'), pNote:$('#pNote'), msg:$('#msg') };
+  var today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  inputs.pDate.min=today.toISOString().slice(0,10);
+  Object.keys(inputs).forEach(function(k){
+    ['input','change'].forEach(function(ev){ inputs[k].addEventListener(ev, function(){ state[k]=inputs[k].value; save(); refresh(); }); });
+  });
+
+  /* ---------- gates ---------- */
+  gates.push(function(){ $('#likeNext').disabled=!state.rating; });
+  gates.push(function(){ $('#sorryNext').disabled=!state.hurt; });
+  gates.push(function(){ $('#pledgeNext').disabled=!state.better; });
+  gates.push(function(){ $('#loveNext').disabled=!state.love; });
+  gates.push(function(){ $('#usNext').disabled=!(state.bewith&&state.name); });
+  gates.push(function(){ $('#thirdNext').disabled=!state.third; });
+  $('#sorryNext').addEventListener('click', function(e){
+    if(state.hurt && state.hurt!=='Nahi, sab theek tha 🤍') toast('Batane ke liye thank you 🤍');
+    go('s-pledge',e);
+  });
+  [['#likeNext','s-sorry'],['#pledgeNext','s-like-you'],['#loveNext','s-us'],['#usNext','s-third'],['#thirdNext','s-msg']]
+    .forEach(function(p){ $(p[0]).addEventListener('click', function(e){ go(p[1],e); }); });
+
+  function niceDate(s){
+    if(!s) return '';
+    var d=new Date(s+'T00:00:00');
+    try{ return d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(_){ return s; }
+  }
+
+  /* ---------- send ---------- */
+  $('#sendBtn').addEventListener('click', function(){
+    var btn=this, err=$('#err');
+    btn.disabled=true; btn.textContent='Bhej rahi ho… 💨'; err.classList.remove('show');
+    var v=function(x){ return x ? String(x) : 'nothing'; };
+    var plan=wantsThird();
+    var body = {
+      access_key: ACCESS_KEY,
+      subject: '🍫 Priya ka jawab (date 2 ke baad)! ' + state.rating + '/5 · Bura laga? ' + state.hurt + ' · Naam? ' + state.name,
+      from_name: 'Priya date 2 review 🍫',
+      'Date rating': state.rating + ' / 5  ' + new Array(state.rating+1).join('🍫'),
+      'Sabse accha laga': v(state.best.join(', ')),
+      'Yaadgaar pal': v(state.likeText.trim()),
+      'Kuch bura ya uncomfortable laga?': v(state.hurt),
+      'Kya bura laga (uske words)': v(state.hurtText.trim()),
+      'Ab better feel?': v(state.better),
+      'Darr ya kuch aur kehna': v(state.fearText.trim()),
+      'Mujhse pyaar karogi?': v(state.love),
+      'Saath rehna chahogi?': v(state.bewith),
+      'Rishte ko naam?': v(state.name),
+      'Third date?': v(state.third),
+      '3rd date: C for': plan ? v(state.cIdea) : 'n/a',
+      '3rd date: din': plan ? v(niceDate(state.pDate)) : 'n/a',
+      '3rd date: kab': plan ? v(state.slot) : 'n/a',
+      '3rd date: apna idea': plan ? v(state.pNote.trim()) : 'n/a',
+      'Uska message': v(state.msg.trim()),
+      'Submitted at': new Date().toLocaleString()
+    };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+    fetch(FORM_ENDPOINT,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+                         body:JSON.stringify(body), signal: ctrl?ctrl.signal:undefined })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        if(!j.success) throw new Error(j.message||'failed');
+        state.sent=true; save(); finish(); rain();
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        btn.disabled=false; btn.textContent='Phir se bhejo 💗'; err.classList.add('show');
+      });
+  });
+
+  function finish(){
+    var warm = state.name.indexOf('Haan')===0 || state.bewith.indexOf('Haan')===0;
+    if(warm){
+      $('#doneEmoji').textContent='💗🥹';
+      $('#doneTitle').innerHTML='Player 1 + Player 2<br><span class="script">level up ho gaya 🕹️💗</span>';
+      $('#doneText').innerHTML= wantsThird()
+        ? '<em>C ki date</em> ki details text pe fix karte hain. Aur jo bhi kaha tha, uspe pakka rahunga 🤍'
+        : 'Jo bhi kaha tha, uspe <em>pakka rahunga.</em> Jab bhi mann ho, bas ek text 📱';
+    } else {
+      $('#doneEmoji').textContent='🤍';
+      $('#doneTitle').innerHTML='Tumhara jawab mil gaya.';
+      $('#doneText').innerHTML='Har jawab ki <em>poori respect</em> hai. Tumhari comfort sabse pehle, hamesha 🤍';
+    }
+    show('s-done');
+  }
+
+  /* ---------- restore ---------- */
+  load();
+  Object.keys(inputs).forEach(function(k){ inputs[k].value=state[k]; });
+  $$('.chips[data-single]').forEach(function(w){ $$('.chip',w).forEach(function(c){ c.classList.toggle('on', state[w.dataset.single]===c.dataset.v); }); });
+  $$('.chips[data-multi]').forEach(function(w){ $$('.chip',w).forEach(function(c){ c.classList.toggle('on', state[w.dataset.multi].indexOf(c.dataset.v)>-1); }); });
+  paintRate(); paintSay(); paintReveals(); refresh();
+  try{ history.replaceState({s:'s-open'},'',location.pathname); }catch(_){}
+  if(state.sent) finish();
+  else if(state.screen && state.screen!=='s-open' && document.getElementById(state.screen)) show(state.screen);
+  else show('s-open', true);
+})();
+</script>
+</body>
+</html>
